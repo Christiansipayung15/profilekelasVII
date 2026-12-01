@@ -1,18 +1,22 @@
 {
     "version": 2,
-    "functions": {
-        "api/index.php": {
-            "runtime": "vercel-php@0.7.4"
-        }
-    },
-    "routes": [
+    "builds": [
         {
-            "src": "/build/(.*)",
-            "dest": "/public/build/$1"
+            "src": "api/index.php",
+            "use": "vercel-php@0.7.4"
         },
         {
-            "src": "/(.*\\.(css|js|ico|png|jpg|jpeg|gif|svg|woff|woff2|ttf|json|txt))",
-            "dest": "/public/$1"
+            "src": "package.json",
+            "use": "@vercel/static-build",
+            "config": {
+                "distDir": "public"
+            }
+        }
+    ],
+    "routes": [
+        {
+            "src": "/(build|css|js|images|img|favicon\\.ico|robots\\.txt)(.*)",
+            "dest": "/public/$1$2"
         },
         {
             "src": "/(.*)",
